@@ -13,8 +13,11 @@ flutter-portfolio/
 ├── resume.pdf          # linked from the hero
 ├── images/
 │   ├── icons/          # favicon.svg, favicon-32.png, apple-touch-icon.png
-│   ├── logo/           # logo-128.jpg (nav mark) + logo.jpg, logo-alpha-64.png sources
-│   └── weather_app/    # screenshots shown on the Weather Watchlist card
+│   ├── logo/           # logo-128.jpg (nav) + logo-alpha-64/320.png (favicon, avatars), logo.jpg source
+│   ├── Blog/           # screenshots for the Mini-Blog card
+│   ├── yomi board/     # screenshots for the Yomi Board card
+│   ├── mari's nail salon/  # screenshots for the Mari's Nail Salon card
+│   └── weather_app/    # screenshots for the Weather Watchlist card
 ├── AGENTS.md           # notes for AI agents and future you
 ├── test-chip-drag.js   # headless test for the hero chips: node test-chip-drag.js
 └── README.md
@@ -46,7 +49,7 @@ python -m http.server 8000
 
 ### Project thumbnails
 
-Four of the five cards preview **real app screenshots**. Add `is-shots` to the thumb and fill a
+Four of the six cards preview **real app screenshots**. Add `is-shots` to the thumb and fill a
 `.thumb-shots` overlay:
 
 ```html
@@ -68,21 +71,23 @@ the app. Put the files in `images/<app-name>/`. There are three layouts:
 - **`.is-fan`** (Yomi): a tilting, overlapping deck of three. It only becomes a deck inside the
   desktop split query where the panel is tall; elsewhere it falls back to the shelf.
 
-The fifth card, `curved_toggle_tabs`, has no app UI worth shooting, so it keeps a **coded HTML/CSS
-mockup** — a small scene inside `<div class="project-thumb t-4">` describing the package: a
-folder-style tab bar (`.mock.mock-tabs`) whose indicator morphs across the row on hover.
+The two packages ship no app screenshots, so they keep **coded HTML/CSS mockups** instead:
+`curved_toggle_tabs` is a folder-style tab bar (`.mock.mock-tabs`) whose indicator morphs across the
+row on hover, and `loader_gallery` is a 5×2 board of loader tiles (`.mock.mock-loaders`) that spin
+once the card is hovered.
 
 ### The bento grid
 
-The five cards are laid out as a bento grid rather than a uniform row: on desktop the grid is three
-columns and `Yomi Board` spans two of them (`.wide`) with its copy and visual side by side
-(`.split`). Tablet drops to two columns, mobile to one. One class drives all of it — add `.wide` to
-whichever card should span two columns.
+The six cards are laid out as a bento grid rather than a uniform row: on desktop the grid is three
+columns, `Yomi Board` spans two of them (`.wide`) with its copy and visual side by side (`.split`),
+and `loader_gallery` closes the grid across all three (`.full`). That fills exactly three rows;
+dropping or adding a card breaks the rectangle. Tablet drops to two columns, mobile to one. Add
+`.wide` for a two-column card or `.full` for a full-width band.
 
 Filtering is handled by `script.js` §9, which adds `.filtered` to `#projectsGrid` whenever a
 category other than **All** is active. That switches the grid to a centred `auto-fit` layout so
 one or two surviving cards don't stretch across the page. Keep the `#projectsGrid` id and the
-`.filtered` toggle together — the bento span and the split only apply while `.filtered` is absent.
+`.filtered` toggle together — the bento spans and the split only apply while `.filtered` is absent.
 
 Badges (`.p-badge`) and footer buttons (`.pl-primary` for a filled CTA, `.pl-src` for a text link
 with a sliding arrow) are plain markup inside each card — edit the text, or the `href`, in place.
