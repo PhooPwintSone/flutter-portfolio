@@ -441,8 +441,9 @@ html[data-theme="light"] .code-card { background: #0d1223; }
 .filter.is-active { background: var(--grad); color: #05121f; border-color: transparent; box-shadow: 0 10px 24px -14px rgba(66,165,245,0.9); }
 html[data-theme="light"] .filter.is-active { color: #fff; }
 
-/* Bento grid: three columns on desktop. The flagship spans two columns and the second
-   package closes the grid as a full-width band, so the six cards fill three even rows.
+/* Bento grid: three columns on desktop. Yomi Board spans two columns and splits
+   copy and visual; loader_gallery and Penny Note each take a full-width row, so
+   the seven cards fill four even rows.
    Two columns on tablet (spanning cards go full width), one on mobile. */
 .projects-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
 .project.wide { grid-column: span 2; }
@@ -459,7 +460,7 @@ html[data-theme="light"] .filter.is-active { color: #fff; }
 }
 .project.hide { display: none; }
 
-/* Filtered views hold fewer than six cards, so the bento spans are dropped and the
+/* Filtered views hold only a subset of cards, so the bento spans are dropped and the
    survivors sit in centred tracks capped at 360px — a lone or paired card centres
    instead of stretching to fill the container width. */
 .projects-grid.filtered { grid-template-columns: repeat(auto-fit, minmax(290px, 360px)); justify-content: center; }
@@ -496,16 +497,17 @@ html[data-theme="light"] .filter.is-active { color: #fff; }
   background: linear-gradient(180deg, transparent 45%, rgba(8, 11, 22, 0.42));
 }
 /* Tinted dark backdrops (replacing the old bright gradients) so the glass mockups and
-   the weather screenshots read clearly. One accent per card, kept from .t-1-.t-5. */
+   the app screenshots read clearly. One accent per card, kept from .t-1-.t-7. */
 .t-1 { background: radial-gradient(120% 120% at 18% 0%, rgba(66, 165, 245, 0.32), transparent 58%), radial-gradient(120% 120% at 90% 100%, rgba(124, 77, 255, 0.30), transparent 58%), #0b0f19; }
 .t-2 { background: radial-gradient(120% 120% at 18% 0%, rgba(0, 229, 160, 0.26), transparent 58%), radial-gradient(120% 120% at 90% 100%, rgba(11, 127, 212, 0.32), transparent 58%), #0b0f19; }
 .t-3 { background: radial-gradient(120% 120% at 18% 0%, rgba(255, 138, 76, 0.26), transparent 58%), radial-gradient(120% 120% at 90% 100%, rgba(255, 76, 123, 0.26), transparent 58%), #0b0f19; }
 .t-4 { background: radial-gradient(120% 120% at 18% 0%, rgba(99, 102, 241, 0.32), transparent 58%), radial-gradient(120% 120% at 90% 100%, rgba(71, 85, 105, 0.38), transparent 58%), #0b0f19; }
 .t-5 { background: radial-gradient(120% 120% at 18% 0%, rgba(109, 213, 250, 0.26), transparent 58%), radial-gradient(120% 120% at 90% 100%, rgba(41, 128, 185, 0.32), transparent 58%), #0b0f19; }
 .t-6 { background: radial-gradient(120% 120% at 18% 0%, rgba(167, 139, 250, 0.30), transparent 58%), radial-gradient(120% 120% at 90% 100%, rgba(0, 229, 160, 0.22), transparent 58%), #0b0f19; }
+.t-7 { background: radial-gradient(120% 120% at 18% 0%, rgba(214, 122, 84, 0.30), transparent 58%), radial-gradient(120% 120% at 90% 100%, rgba(120, 168, 130, 0.24), transparent 58%), #0b0f19; }
 
 /* ---------- project visuals: real screenshots + two coded mockups ----------
-   Four of the six cards preview real app screenshots (.thumb-shots). The two packages,
+   Five of the seven cards preview real app screenshots (.thumb-shots). The two packages,
    curved_toggle_tabs and loader_gallery, ship no app screenshots, so each keeps a small
    coded mockup: .mock sits above the ::after vignette and lifts when the card is hovered.
    Everything inside those mockups is a fixed colour on purpose — they always depict dark
@@ -615,12 +617,36 @@ html[data-theme="light"] .filter.is-active { color: #fff; }
 .shot-row.is-tall img { flex: 0 0 auto; width: auto; height: 100%; max-width: 46%; border-radius: 7px; }
 .project:hover .thumb-shots.is-mixed { transform: scale(1.03) translateY(-2px); }
 
+/* Penny Note's full-width card shows all nine UI screens. The gallery is in flow
+   (not the absolute shelf) so the card height grows to fit it; the top padding
+   clears the floating badges. Five per row inside the desktop split, nine across
+   on tablet, five again on phones. */
+.project.penny .project-thumb { height: auto; padding: 0; }
+.thumb-shots.is-gallery {
+  position: static; width: 100%; display: flex; flex-wrap: wrap;
+  align-items: flex-start; align-content: center; justify-content: center;
+  gap: 10px 8px; padding: 68px 14px 16px;
+}
+.thumb-shots.is-gallery img {
+  flex: 0 0 calc((100% - 32px) / 5); width: calc((100% - 32px) / 5);
+  max-width: none; max-height: none; height: auto;
+  border-radius: 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
 /* Yomi Board's tall split panel gets a fanned deck instead of a bottom-flush shelf;
    the deck itself is defined in the desktop media query above. */
 .project:hover .thumb-shots.is-fan { transform: scale(1.03) translateY(-2px); }
 
 .project-body { display: flex; flex-direction: column; flex: 1; padding: 20px 22px 22px; }
 .project-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.project-title { display: flex; align-items: center; gap: 12px; }
+.project-title h3 { margin-bottom: 0; }
+.project-logo {
+  flex: none; width: 52px; height: 52px; object-fit: contain;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.5));
+  transition: transform 0.4s var(--ease);
+}
+.project:hover .project-logo { transform: scale(1.06) rotate(-3deg); }
 .project h3 { font-size: 1.1rem; margin-bottom: 8px; }
 .project-body p { color: var(--text-dim); font-size: 0.92rem; flex: 1; }
 
@@ -640,6 +666,7 @@ html[data-theme="light"] .filter.is-active { color: #fff; }
 .project-links .pl-primary:hover { color: #05121f; transform: translateY(-1px); box-shadow: 0 14px 28px -14px rgba(66, 165, 245, 1); }
 html[data-theme="light"] .project-links .pl-primary,
 html[data-theme="light"] .project-links .pl-primary:hover { color: #fff; }
+.project-quote { font-style: italic; color: var(--flutter); }
 
 /* ---------- timeline ---------- */
 .timeline { position: relative; padding-left: 34px; }
@@ -752,6 +779,7 @@ html[data-theme="light"] .field input, html[data-theme="light"] .field textarea 
   .about-grid { gap: 32px; }
   .chip-1 { left: 4%; } .chip-2 { right: 4%; } .chip-3 { right: 2%; }
   .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .thumb-shots.is-gallery img { flex-basis: calc((100% - 64px) / 9); width: calc((100% - 64px) / 9); }
 }
 
 @media (max-width: 780px) {
@@ -779,6 +807,10 @@ html[data-theme="light"] .field input, html[data-theme="light"] .field textarea 
   .contact-form { padding: 22px 18px; }
   .timeline { padding-left: 26px; }
   .tl-dot { left: -25px; }
+}
+
+@media (max-width: 600px) {
+  .thumb-shots.is-gallery img { flex-basis: calc((100% - 32px) / 5); width: calc((100% - 32px) / 5); }
 }
 
 @media (max-width: 420px) {

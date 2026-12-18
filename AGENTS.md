@@ -16,10 +16,11 @@ nothing imports it. **`node_modules/` is committed and there is no `.gitignore`.
 
 ## Run, verify, deploy
 
-```powershell
-cd "D:\Mobile class\flutter_class\flutter-portfolio"
-python -m http.server 8000      # http://localhost:8000 — use HTTP, not file://
-node test-chip-drag.js          # only after touching the hero-chip drag code (§12)
+From the repo root:
+
+```sh
+python3 -m http.server 8000      # http://localhost:8000 — use HTTP, not file://
+node test-chip-drag.js           # only after touching the hero-chip drag code (§12)
 ```
 
 Verification is a browser plus that one test. Push to `master` and Vercel rebuilds
@@ -62,7 +63,9 @@ These are queried and used **without null checks**, in one IIFE with no try/catc
 `#menuBtn`, `#navLinks`, `#themeToggle`, `#contactForm`, `#formMsg`, `#name`, `#email`, `#message`,
 `#year`. Rename or remove one and the script throws — everything after that line dies silently
 (theme, reveals, counters, meters, typing, filters, form, year). Guarded and safe to rename: `#typed`
-(§8), `#cursorGlow` (§11), `#greeting` (§14), `.copy-btn` (§15).
+(§8), `#cursorGlow` (§11), `#greeting` (§14), `.copy-btn` (§15). Also assumed without checks at use
+time: `#projectsGrid` on any filter click, a `.meter-fill` inside every `.meter`, and a `.field`
+wrapper around each form input (the submit handler calls `input.closest('.field').classList`).
 
 - The `<script src="script.js">` is the **last element in `<body>`** and must not gain `defer`. Moving
   it into `<head>` requires adding `defer` or nothing binds.
@@ -79,7 +82,7 @@ These are queried and used **without null checks**, in one IIFE with no try/catc
 
 ## Projects grid and thumbnails
 
-The six cards are a **bento grid**, not a uniform row:
+The seven cards are a **bento grid**, not a uniform row:
 
 - `.projects-grid` is `repeat(3, minmax(0, 1fr))`. `.project.wide` spans two columns and
   `.project.full` spans all three; `.project.split` puts copy left / visual right via `order`, only
@@ -88,27 +91,33 @@ The six cards are a **bento grid**, not a uniform row:
   spans return to `auto`.
 - `.projects-grid.filtered` switches to a **centred** `auto-fit` grid and every span resets to `auto`,
   so one or two surviving cards don't stretch across the page. Keep the `#projectsGrid` id and the
-  `.filtered` toggle together. Six cards + Yomi's double span + loader_gallery's full-width band are
-  exactly three rows; change the card count and the bento stops being a rectangle.
+  `.filtered` toggle together. Seven cards + Yomi's double span + loader_gallery's and Penny Note's
+  full rows are exactly four rows (row 1 Yomi + curved_toggle_tabs; row 2 Mini-Blog, Mari, Weather;
+  row 3 Penny Note; row 4 loader_gallery); change the card count or spans and the bento stops being a
+  rectangle.
 
-Four cards preview **real app screenshots**: add `is-shots` to the `.project-thumb` and fill a
+Five cards preview **real app screenshots**: add `is-shots` to the `.project-thumb` and fill a
 `.thumb-shots` overlay of `<img>`s. Keep the `.t-N` class — it becomes the dark tinted backdrop.
 
-- **Shelf** (default — Weather, Mari): bottom-flush, equal shares, sized off the panel height so even
-  a very tall 0.47-ratio phone shot can't overflow.
+- **Shelf** (default — Weather, Mari): bottom-flush, equal shares, sized off the panel
+  height so even a very tall 0.47-ratio phone shot can't overflow.
 - **`.is-mixed`** (Mini-Blog): `.shot-row.is-wide` over `.shot-row.is-tall` — two web shots above two
   phone shots. The rows need `min-height: 0`; a flex item's automatic `min-height` otherwise defeats
   `flex-basis` and the shots shrink at narrow widths.
 - **`.is-fan`** (Yomi): a tilting, overlapping deck of three, **only** inside the desktop split
   (`min-width: 961px` + `.projects-grid:not(.filtered)`). Everywhere else it is a normal shelf.
+- **`.is-gallery`** (Penny Note): all nine screens in a wrapping flex grid — 5 per row in the
+  desktop split, 9 across at `≤960px`, 5 again at `≤600px`. It is `position: static`, so
+  `.project.penny .project-thumb` must keep `height: auto; padding: 0` (not the fixed 200px shelf);
+  the 68px top padding clears the floating badges.
 
 The two packages carry no app screenshots, so each keeps a coded mockup: `.mock.mock-tabs`
 (folder-tab bar, indicator animates on card hover) and `.mock.mock-loaders` (ten loader tiles in a
 5×2 board, paused until hover). Keep `.mt-*` / `.ln*` / `.ld*`.
 
-Every card needs a `.t-N`; the next free class is `.t-7`. The class belongs to the project, not its
+Every card needs a `.t-N`; the next free class is `.t-8`. The class belongs to the project, not its
 grid position: `.t-1` Yomi, `.t-2` Mari, `.t-3` Mini-Blog, `.t-4` curved_toggle_tabs, `.t-5` Weather,
-`.t-6` loader_gallery.
+`.t-6` loader_gallery, `.t-7` Penny Note.
 
 Mockup colours are literal, never theme tokens — both scenes depict dark app UI, and the light theme
 repoints `--mint`, `--flutter` and `--text-faint` to values that vanish on it.
@@ -116,8 +125,9 @@ repoints `--mint`, `--flutter` and `--text-faint` to values that vanish on it.
 ## Assets
 
 `images/` holds `icons/`, `logo/`, and one folder per app (`Blog/`, `yomi board/`,
-`mari's nail salon/`, `weather_app/`). **Folder and file names contain spaces and an apostrophe**, so
-always double-quote those `src` values in HTML/JS — single quotes break the path. Don't rename them.
+`mari's nail salon/`, `weather_app/`, `penny_note/`). **Folder and file names contain spaces and an
+apostrophe**, so always double-quote those `src` values in HTML/JS — single quotes break the path.
+Don't rename them.
 
 `images/logo/logo.jpg` is the source mark: a circular portrait badge on a white page (2048×2048
 JPEG, no transparency). It is not referenced directly — the site ships derivatives only:

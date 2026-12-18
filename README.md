@@ -17,7 +17,8 @@ flutter-portfolio/
 │   ├── Blog/           # screenshots for the Mini-Blog card
 │   ├── yomi board/     # screenshots for the Yomi Board card
 │   ├── mari's nail salon/  # screenshots for the Mari's Nail Salon card
-│   └── weather_app/    # screenshots for the Weather Watchlist card
+│   ├── weather_app/    # screenshots for the Weather Watchlist card
+│   └── penny_note/     # logo + screenshots for the Penny Note card
 ├── AGENTS.md           # notes for AI agents and future you
 ├── test-chip-drag.js   # headless test for the hero chips: node test-chip-drag.js
 └── README.md
@@ -49,7 +50,7 @@ python -m http.server 8000
 
 ### Project thumbnails
 
-Four of the six cards preview **real app screenshots**. Add `is-shots` to the thumb and fill a
+Five of the seven cards preview **real app screenshots**. Add `is-shots` to the thumb and fill a
 `.thumb-shots` overlay:
 
 ```html
@@ -62,7 +63,7 @@ Four of the six cards preview **real app screenshots**. Add `is-shots` to the th
 ```
 
 Keep the `.t-N` class — it becomes the dark tinted backdrop behind the shot, so pick one that suits
-the app. Put the files in `images/<app-name>/`. There are three layouts:
+the app. Put the files in `images/<app-name>/`. There are four layouts:
 
 - **Shelf** (default — Weather, Mari): shots sit bottom-flush, each takes an equal share and is
   capped by the panel height, so even a very tall 0.47-ratio phone shot fits.
@@ -70,6 +71,9 @@ the app. Put the files in `images/<app-name>/`. There are three layouts:
   both web and mobile. Shots go inside `.shot-row.is-wide` / `.shot-row.is-tall`.
 - **`.is-fan`** (Yomi): a tilting, overlapping deck of three. It only becomes a deck inside the
   desktop split query where the panel is tall; elsewhere it falls back to the shelf.
+- **`.is-gallery`** (Penny Note): every UI screen in a wrapping grid — five per row inside the
+  desktop split, nine across on tablet, five again on phones. The gallery is in flow, so its
+  full-width card grows to fit all nine shots.
 
 The two packages ship no app screenshots, so they keep **coded HTML/CSS mockups** instead:
 `curved_toggle_tabs` is a folder-style tab bar (`.mock.mock-tabs`) whose indicator morphs across the
@@ -78,11 +82,12 @@ once the card is hovered.
 
 ### The bento grid
 
-The six cards are laid out as a bento grid rather than a uniform row: on desktop the grid is three
+The seven cards are laid out as a bento grid rather than a uniform row: on desktop the grid is three
 columns, `Yomi Board` spans two of them (`.wide`) with its copy and visual side by side (`.split`),
-and `loader_gallery` closes the grid across all three (`.full`). That fills exactly three rows;
-dropping or adding a card breaks the rectangle. Tablet drops to two columns, mobile to one. Add
-`.wide` for a two-column card or `.full` for a full-width band.
+and `loader_gallery` and `Penny Note` each take a full-width row (`.full`), also split on desktop.
+That fills exactly four rows; dropping or adding a card breaks the rectangle. Tablet drops to two
+columns (spanning cards go full width), mobile to one. Add `.wide` for a two-column card or `.full`
+for a full-width band.
 
 Filtering is handled by `script.js` §9, which adds `.filtered` to `#projectsGrid` whenever a
 category other than **All** is active. That switches the grid to a centred `auto-fit` layout so
